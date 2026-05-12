@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia-Industry Collaboration</title>
+    <!-- Link to project stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Optional: set a global config for integrations via meta tag -->
+    <!-- Example: <meta name="openai-key" content="your_key_here"> -->
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">🎓 Academia-Industry Hub</div>
+            <button id="mobileNavToggle" class="mobile-nav-toggle" aria-expanded="false" aria-controls="mainNav" aria-label="Toggle navigation">☰</button>
+            <nav id="mainNav" class="main-nav">
+                <a onclick="scrollToSection('problem')">Problem</a>
+                <a onclick="scrollToSection('stats')">Statistics</a>
+                <a onclick="scrollToSection('solutions')">Solutions</a>
+                <a onclick="scrollToSection('contact')">Contact</a>
+            </nav>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <!-- Presentation button removed -->
+            </div>
+            <div id="userStatus" style="margin-left:1rem; color:var(--white); font-weight:600"></div>
+        </div>
+    </header>
+
+    <!-- Debug indicator: shows when JS has initialized (helpful when opening via file://) -->
+    <div id="jsStatus" style="position:fixed; right:12px; bottom:12px; background:rgba(0,0,0,0.6); color:#fff; padding:6px 10px; border-radius:8px; font-size:12px; display:none; z-index:9999">JS: loading...</div>
+
+    <section class="hero">
+        <h1>🤝 Bridging the Gap</h1>
+        <p>Why Collaboration Between Academia and Industry Remains Weak</p>
+        <button class="cta-button" onclick="scrollToSection('problem')">Explore Now</button>
+    </section>
+
+    <div class="container">
+        
+        <section id="problem">
+            <h2>The Problem</h2>
+            <p style="text-align: center; color: var(--text-light); margin-bottom: 30px;">
+                Despite being natural partners, universities and companies struggle to collaborate effectively
+            </p>
+            
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <h3>📚 Different Goals</h3>
+                    <p>Universities focus on research and education, while industries prioritize profit and quick results. These conflicting objectives create friction.</p>
+                </div>
+
+                <div class="problem-card">
+                    <h3>⏰ Different Timelines</h3>
+                    <p>Academic research takes years, but industry needs solutions in months. This time mismatch causes misunderstandings and failed partnerships.</p>
+                </div>
+
+                <div class="problem-card">
+                    <h3>💼 Trust Issues</h3>
+                    <p>Companies fear losing intellectual property. Universities worry about compromising academic freedom. Mutual distrust prevents collaboration.</p>
+                </div>
+
+                <div class="problem-card">
+                    <h3>🔗 Lack of Communication</h3>
+                    <p>Universities don't know what industries need. Companies don't understand what universities can offer. Poor communication creates disconnection.</p>
+                </div>
+
+                <div class="problem-card">
+                    <h3>💰 Funding Challenges</h3>
+                    <p>Joint projects need funding from both sides. Budget disagreements and limited resources often derail promising collaborations.</p>
+                </div>
+
+                <div class="problem-card">
+                    <h3>👥 Different Cultures</h3>
+                    <p>Academic culture values theory and publication. Industry values application and profitability. These cultural differences create barriers.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- HACKATHON AD BANNER -->
+        <div class="ad-banner">
+            <div class="container">
+                <strong>Event:</strong> Building solutions for "Collaboration between academia and industry remains weak" — Education track.
+                <button class="cta-button small" onclick="window.location.href='register.html'">Register / Sign In</button>
+            </div>
+        </div>
+
+    <!-- AI tools area: quick tools above, then three stacked cards (Assistant, Job Matcher, Collaboration Ideas) -->
+    <div class="ai-vertical">
+        <!-- Top quick actions removed -->
+
+        <!-- Assistant card -->
+        <section class="interactive-section ai-section">
+            <div class="container">
+                <div class="ai-tool-card">
+                    <h2 class="section-title">AI Assistant</h2>
+                    <p class="section-subtitle">Get quick summaries, outreach emails, and collaboration ideas for your event or project.</p>
+                    <div style="text-align:center; margin-top: 1rem;">
+                        <button class="cta-button" onclick="openAiModal()">Open AI Assistant</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Job Matcher card -->
+        <section class="interactive-section ai-job">
+            <div class="container">
+                <div class="ai-tool-card">
+                    <h3>🔎 AI Job Matcher</h3>
+                    <p>Paste a short candidate profile or job brief and get suggested roles, keywords and match scores.</p>
+                    <textarea id="jobInput" class="ai-input" placeholder="Enter candidate skills, background, or a job brief"></textarea>
+                    <div style="display:flex; gap:8px; align-items:center; margin-top:8px;">
+                        <button class="cta-button" onclick="generateJobMatches(true)">Find Matches</button>
+                        <button class="cta-button small" onclick="copyJobOutput()">Copy</button>
+                    </div>
+                    <div id="jobOutput" class="ai-output"><div id="jobOutputContent"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Collaboration Ideas card -->
+        <section class="interactive-section ai-collab">
+            <div class="container">
+                <div class="ai-tool-card">
+                    <h3>🤝 AI Collaboration Ideas</h3>
+                    <p>Provide context (research area, company needs) and get concrete collaboration project ideas and timelines.</p>
+                    <textarea id="collabInput" class="ai-input" placeholder="Describe the domain, expertise available, or company needs"></textarea>
+                    <div style="display:flex; gap:8px; align-items:center; margin-top:8px;">
+                        <button class="cta-button" onclick="generateCollabIdeas(true)">Generate Ideas</button>
+                        <button class="cta-button small" onclick="copyCollabOutput()">Copy</button>
+                    </div>
+                    <div id="collabOutput" class="ai-output"><div id="collabOutputContent"></div></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+        <section id="stats">
+            <h2>Did You Know?</h2>
+            <div class="stats-container">
+                <div class="stat-box">
+                    <div class="stat-number">65%</div>
+                    <div class="stat-label">of companies never collaborate with universities</div>
+                </div>
+
+                <div class="stat-box" style="animation-delay: 0.1s;">
+                    <div class="stat-number">45%</div>
+                    <div class="stat-label">of academic research never reaches industry</div>
+                </div>
+
+                <div class="stat-box" style="animation-delay: 0.2s;">
+                    <div class="stat-number">80%</div>
+                    <div class="stat-label">believe better collaboration would help innovation</div>
+                </div>
+
+                <div class="stat-box" style="animation-delay: 0.3s;">
+                    <div class="stat-number">3x</div>
+                    <div class="stat-label">more jobs created with university-industry partnerships</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="solutions">
+            <h2>Possible Solutions</h2>
+            
+            <div class="solution-card">
+                <div class="solution-title">✅ Solution 1: Create Partnership Programs</div>
+                <p>Establish official programs where universities and companies work together on specific projects with clear goals and timelines.</p>
+                <button class="toggle-btn" onclick="toggleContent(this)">Learn More</button>
+                <div class="hidden-content">
+                    <p><strong>How it works:</strong> Create dedicated partnership teams with members from both sides. Set clear expectations about what each party will contribute. Have regular meetings to track progress. This reduces confusion and builds trust over time.</p>
+                </div>
+            </div>
+
+            <div class="solution-card">
+                <div class="solution-title">✅ Solution 2: Bridge IP Agreements</div>
+                <p>Develop clear intellectual property agreements that protect both universities and industries, encouraging risk-free collaboration.</p>
+                <button class="toggle-btn" onclick="toggleContent(this)">Learn More</button>
+                <div class="hidden-content">
+                    <p><strong>How it works:</strong> Use standard templates for IP agreements so both sides know the rules upfront. Clearly state who owns what. This removes one major fear and makes collaboration easier and faster.</p>
+                </div>
+            </div>
+
+            <div class="solution-card">
+                <div class="solution-title">✅ Solution 3: Hire Liaison Officers</div>
+                <p>Employ dedicated people who understand both university and industry cultures to communicate between them effectively.</p>
+                <button class="toggle-btn" onclick="toggleContent(this)">Learn More</button>
+                <div class="hidden-content">
+                    <p><strong>How it works:</strong> These officers speak both "languages" - they understand what universities need and what companies need. They translate between the two worlds and help solve misunderstandings quickly.</p>
+                </div>
+            </div>
+
+            <div class="solution-card">
+                <div class="solution-title">✅ Solution 4: Shared Funding Models</div>
+                <p>Create joint funding mechanisms where universities and companies contribute equally to research projects.</p>
+                <button class="toggle-btn" onclick="toggleContent(this)">Learn More</button>
+                <div class="hidden-content">
+                    <p><strong>How it works:</strong> When both sides invest money, both are committed to success. Governments and foundations can also help fund these shared projects, making it easier for smaller organizations to participate.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Why Better Collaboration Matters</h2>
+            <div class="solution-card">
+                <p>When universities and industries work together:</p>
+                <ul style="margin-left: 20px; margin-top: 20px; line-height: 2;">
+                    <li>🚀 <strong>Faster Innovation:</strong> Ideas move from theory to real products quickly</li>
+                    <li>💼 <strong>Better Jobs:</strong> Graduates have skills that employers actually need</li>
+                    <li>🌍 <strong>Solving Real Problems:</strong> Academic research addresses actual industry challenges</li>
+                    <li>📈 <strong>Economic Growth:</strong> New technologies create jobs and new industries</li>
+                    <li>👨‍🎓 <strong>Better Learning:</strong> Students learn by working on real-world projects</li>
+                    <li>💡 <strong>More Breakthroughs:</strong> Combining academic rigor with industry practicality leads to discoveries</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Take Action Today</h2>
+            <div class="solution-card" style="text-align: center;">
+                <p>Whether you're from academia or industry, you can help bridge this gap:</p>
+                <div class="cta-vertical" style="margin: 30px 0;">
+                    <button class="cta-button">For Universities: Share Your Research</button>
+                    <button class="cta-button">For Companies: Post Your Challenges</button>
+                </div>
+                <p style="color: var(--text-light); margin-top: 20px;">
+                    Every collaboration creates innovation. Every innovation creates progress.
+                </p>
+                <!-- Contact form removed; contact link remains in footer -->
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Academia-Industry Collaboration Hub. Bridging the gap together.</p>
+        <p style="margin-top:8px; font-size:0.95rem;">Contact: <a href="mailto:qalb2806@gmail.com" style="color:inherit; text-decoration:underline;">qalb2806@gmail.com</a> | Phone: <a href="tel:+918310967097" style="color:inherit; text-decoration:underline;">+91 83109 67097</a></p>
+    </footer>
+
+    <!-- Scroll-triggered popup container -->
+    <div id="scrollPopupContainer" aria-live="polite"></div>
+    <!-- Project scripts -->
+    <script src="react.js"></script>
+</body>
+</html>
